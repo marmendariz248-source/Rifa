@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rifa 11 al 40</title>
+<meta name="description" content="Números de la rifa del 11 al 40: disponibles, vendidos y dinero recaudado en vivo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#14090c);--ink:light-dark(#1a0d10,#fbeff1);--red:#c8102e;--red2:light-dark(#a00d25,#e2334f);--gold:#ffc93c;--card:light-dark(#fff,#24131a);--line:light-dark(#ead6da,#3d2229);--muted:light-dark(#6d5257,#c7a9af);--soft:light-dark(#fbe3e7,#3a1820)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.num{font-family:"Archivo Black",Impact,sans-serif;font-weight:400}
+button,input{font:inherit}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:720px;margin:0 auto}
+header{background:var(--red);color:#fff;padding:18px 16px 24px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.chip{font-size:13px;background:rgba(255,255,255,.16);border-radius:99px;padding:4px 10px}
+.chip.on::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#7CFC9A;margin-right:6px}
+.hbtn{background:transparent;border:1.5px solid rgba(255,255,255,.6);color:#fff;border-radius:10px;min-height:40px;padding:0 12px;cursor:pointer}
+h1{font-size:clamp(32px,9vw,48px);line-height:1.05;margin:8px 0 6px}
+.prize{font-size:17px;margin:0;color:#ffe9ec}
+.meta{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:14px;color:#ffd9df}
+.meta b{color:#fff}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}
+.stat{background:rgba(0,0,0,.2);border-radius:14px;padding:10px 12px}
+.stat .num{font-size:clamp(24px,7vw,34px);line-height:1;display:block}
+.stat.money{background:var(--gold);color:#3a2300}
+.stat small{font-size:13px;opacity:.85}
+.bar{height:8px;background:rgba(0,0,0,.25);border-radius:9px;margin-top:12px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .4s}
+.goal{font-size:13px;color:#ffd9df;margin-top:6px}
+main{padding:18px 16px 40px}
+.hint{font-size:14px;color:var(--muted);margin:0 0 12px}
+.admin{background:var(--gold);color:#3a2300;border-radius:12px;padding:10px 12px;font-size:14px;font-weight:600;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.admin button{background:transparent;border:1.5px solid #3a2300;color:#3a2300;border-radius:9px;min-height:36px;padding:0 10px;cursor:pointer;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+@media(min-width:560px){.grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}}
+.cell{position:relative;aspect-ratio:1;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px;overflow:hidden}
+.adm .cell{cursor:pointer}
+.adm .cell:active{transform:scale(.95)}
+.cell .num{font-size:clamp(24px,7vw,34px);line-height:1}
+.cell .who{font-size:11px;line-height:1.2;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--muted);margin-top:3px}
+.cell.taken{background:var(--soft);border-color:var(--red2)}
+.cell.taken .num{color:var(--red2);opacity:.5}
+.cell.taken::after{content:"";position:absolute;left:-10%;right:-10%;top:50%;height:4px;background:var(--red2);transform:rotate(-38deg);border-radius:4px}
+.cell.taken .who{color:var(--red2);font-weight:700;position:relative;z-index:1;background:var(--soft);padding:0 3px;border-radius:4px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:14px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;border:2px solid var(--line)}
+.legend .l2::before{background:var(--red2);border-color:var(--red2)}
+.free{margin-top:20px;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px}
+.free h2{font-size:20px;margin:0 0 6px}
+.free p{margin:0 0 10px;font-size:15px;word-spacing:2px}
+.tools{display:flex;flex-wrap:wrap;gap:8px}
+.tools button{min-height:44px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-weight:600}
+.tools .wa{background:#1fa855;color:#fff;border-color:#1fa855}
+dialog{border:0;border-radius:20px;padding:0;width:min(420px,calc(100vw - 24px));background:var(--card);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(20,5,10,.55)}
+.dh{background:var(--red);color:#fff;padding:16px 18px}
+.dh h2{margin:0;font-size:28px;line-height:1.05}
+.db{padding:16px 18px 18px;display:grid;gap:12px}
+label{font-size:14px;font-weight:600;display:grid;gap:4px}
+input{font-size:16px;padding:11px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row button{flex:1 1 110px;min-height:46px;border-radius:12px;border:1.5px solid transparent;font-weight:700;cursor:pointer}
+.pri{background:var(--red);color:#fff}
+.sec{background:transparent;color:var(--ink);border-color:var(--line)!important}
+.msg{font-size:13px;color:var(--red2);min-height:1em;margin:0}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <div class="top"><span class="chip" id="status">Cargando…</span><button class="hbtn" id="admBtn" type="button">Soy el vendedor</button></div>
+  <h1 id="tTitle">Gran rifa</h1>
+  <p class="prize" id="tPrize">Premio: por anunciar</p>
+  <div class="meta"><span>Valor: <b id="tPrice">$3</b> por número</span><span id="dateWrap" hidden>Sorteo: <b id="tDate"></b></span></div>
+  <div class="stats">
+   <div class="stat"><span class="num" id="free">30</span><small>disponibles</small></div>
+   <div class="stat"><span class="num" id="sold">0</span><small>vendidos</small></div>
+   <div class="stat money"><span class="num" id="money">$0</span><small>recaudado</small></div>
+  </div>
+  <div class="bar"><i id="prog"></i></div>
+  <div class="goal" id="goal">Meta: $90 (30 números)</div>
+ </div>
+</header>
+<main class="wrap">
+ <div class="admin" id="admBar" hidden><span>Modo vendedor: toca un número para tacharlo</span><button type="button" id="admOut">Salir</button></div>
+ <p class="hint" id="hint">Los números tachados ya están vendidos. Se actualiza solo.</p>
+ <div class="grid" id="grid"></div>
+ <div class="legend"><span>Disponible</span><span class="l2">Vendido</span></div>
+ <section class="free">
+  <h2>Números disponibles</h2>
+  <p id="freeList">—</p>
+  <div class="tools">
+   <button type="button" class="wa" id="waBtn">Compartir por WhatsApp</button>
+   <button type="button" id="copyBtn">Copiar</button>
+  </div>
+ </section>
+</main>
+
+<dialog id="dlg"><form id="dForm">
+ <div class="dh"><h2 id="dTitle">Número 11</h2></div>
+ <div class="db">
+  <label>Nombre del comprador (opcional)<input id="dName" maxlength="40" autocomplete="off"></label>
+  <p class="msg" id="dMsg"></p>
+  <div class="row"><button type="submit" class="pri" id="dOk">Tachar</button><button type="button" class="sec" id="dFree">Liberar</button><button type="button" class="sec" id="dCancel">Cancelar</button></div>
+ </div>
+</form></dialog>
+
+<dialog id="pinDlg"><form id="pForm">
+ <div class="dh"><h2>Modo vendedor</h2></div>
+ <div class="db">
+  <label>PIN<input id="pIn" inputmode="numeric" autocomplete="off" maxlength="12"></label>
+  <p class="msg" id="pMsg"></p>
+  <div class="row"><button type="submit" class="pri">Entrar</button><button type="button" class="sec" id="pCancel">Cancelar</button></div>
+ </div>
+</form></dialog>
+
+<dialog id="cfg"><form id="cForm">
+ <div class="dh"><h2>Datos de la rifa</h2></div>
+ <div class="db">
+  <label>Título<input id="cTitle" maxlength="60"></label>
+  <label>Premio<input id="cPrize" maxlength="80"></label>
+  <label>Fecha del sorteo<input id="cDate" maxlength="40" placeholder="Sábado 20 de diciembre"></label>
+  <p class="msg" id="cMsg"></p>
+  <div class="row"><button type="submit" class="pri">Guardar</button><button type="button" class="sec" id="cCancel">Cancelar</button></div>
+ </div>
+</form></dialog>
+
+<script>
+{
+const URL_='https://tpfecfspqqbsoiwpeyug.supabase.co/rest/v1/';
+const KEY='sb_publishable_DlgkkWdTM4rNnHGup5PIyw_PAe4Mrh4';
+const H={apikey:KEY,'Content-Type':'application/json'};
+const NUMS=Array.from({length:30},(_,i)=>i+11);
+const $=id=>document.getElementById(id);
+let rows={}, cfg={titulo:'Gran rifa',premio:'',fecha:'',precio:3}, pin=null, current=null;
+try{pin=localStorage.getItem('rifaPin')}catch(e){}
+
+$('grid').innerHTML=NUMS.map(n=>`<button type="button" class="cell" id="c${n}" data-n="${n}"><span class="num">${n}</span><span class="who"></span></button>`).join('');
+
+const money=v=>'$'+(Math.round(v*100)/100).toLocaleString('es-EC');
+function paint(){
+  let sold=0;
+  for(const n of NUMS){
+    const r=rows[n]||{}, el=$('c'+n);
+    el.classList.toggle('taken',!!r.vendido);
+    el.querySelector('.who').textContent=r.vendido?(r.nombre||'Vendido'):'';
+    el.setAttribute('aria-label','Número '+n+(r.vendido?' vendido':' disponible'));
+    if(r.vendido)sold++;
+  }
+  const p=+cfg.precio||3;
+  $('sold').textContent=sold;$('free').textContent=30-sold;
+  $('money').textContent=money(sold*p);
+  $('goal').textContent='Meta: '+money(30*p)+' · faltan '+money((30-sold)*p);
+  $('prog').style.width=(sold/30*100)+'%';
+  const free=NUMS.filter(n=>!(rows[n]||{}).vendido);
+  $('freeList').textContent=free.length?free.join(' · '):'¡Todos vendidos!';
+}
+function paintCfg(){
+  $('tTitle').textContent=cfg.titulo||'Gran rifa';
+  $('tPrize').textContent='Premio: '+(cfg.premio||'por anunciar');
+  $('tPrice').textContent=money(+cfg.precio||3);
+  $('dateWrap').hidden=!cfg.fecha;$('tDate').textContent=cfg.fecha||'';
+  document.title=cfg.titulo||'Rifa 11 al 40';
+}
+function setMode(){
+  const on=!!pin;
+  document.body.classList.toggle('adm',on);
+  $('admBar').hidden=!on;
+  $('admBtn').textContent=on?'Editar datos':'Soy el vendedor';
+  $('hint').hidden=on;
+}
+
+async function load(){
+  try{
+    const [a,b]=await Promise.all([
+      fetch(URL_+'rifa_numeros?select=n,vendido,nombre&order=n',{headers:H}),
+      fetch(URL_+'rifa_config?select=titulo,premio,fecha,precio&id=eq.1',{headers:H})
+    ]);
+    if(!a.ok||!b.ok)throw 0;
+    const list=await a.json(), c=await b.json();
+    const r={};for(const x of list)r[x.n]=x;rows=r;
+    if(c[0])cfg=c[0];
+    paint();paintCfg();
+    $('status').textContent='En vivo';$('status').classList.add('on');
+  }catch(e){$('status').textContent='Sin conexión, reintentando…';$('status').classList.remove('on')}
+}
+async function rpc(fn,body){
+  const r=await fetch(URL_+'rpc/'+fn,{method:'POST',headers:H,body:JSON.stringify(body)});
+  if(!r.ok){let m='No se pudo guardar';try{const j=await r.json();if(/PIN/.test(j.message))m='PIN incorrecto'}catch(e){}throw new Error(m)}
+  const t=await r.text();return t?JSON.parse(t):null;
+}
+
+$('grid').addEventListener('click',e=>{
+  const b=e.target.closest('.cell');if(!b||!pin)return;
+  current=+b.dataset.n;const r=rows[current]||{};
+  $('dTitle').textContent='Número '+current;
+  $('dName').value=r.nombre||'';$('dMsg').textContent='';
+  $('dOk').textContent=r.vendido?'Guardar nombre':'Tachar';
+  $('dFree').hidden=!r.vendido;
+  $('dlg').showModal();
+});
+async function mark(v){
+  try{
+    await rpc('rifa_marcar',{p_pin:pin,p_n:current,p_vendido:v,p_nombre:$('dName').value.trim()});
+    rows[current]={n:current,vendido:v,nombre:v?$('dName').value.trim():''};paint();
+    $('dlg').close();load();
+  }catch(err){$('dMsg').textContent=err.message;if(err.message==='PIN incorrecto')logout()}
+}
+$('dForm').addEventListener('submit',e=>{e.preventDefault();mark(true)});
+$('dFree').addEventListener('click',()=>mark(false));
+$('dCancel').addEventListener('click',()=>$('dlg').close());
+
+$('admBtn').addEventListener('click',()=>{
+  if(pin){$('cTitle').value=cfg.titulo||'';$('cPrize').value=cfg.premio||'';$('cDate').value=cfg.fecha||'';$('cMsg').textContent='';$('cfg').showModal()}
+  else{$('pIn').value='';$('pMsg').textContent='';$('pinDlg').showModal()}
+});
+$('pForm').addEventListener('submit',async e=>{
+  e.preventDefault();const v=$('pIn').value.trim();
+  try{const ok=await rpc('rifa_verificar',{p_pin:v});
+    if(!ok){$('pMsg').textContent='PIN incorrecto';return}
+    pin=v;try{localStorage.setItem('rifaPin',v)}catch(e){}
+    setMode();$('pinDlg').close();
+  }catch(err){$('pMsg').textContent='No se pudo verificar, revisa tu conexión'}
+});
+$('pCancel').addEventListener('click',()=>$('pinDlg').close());
+function logout(){pin=null;try{localStorage.removeItem('rifaPin')}catch(e){}setMode()}
+$('admOut').addEventListener('click',logout);
+$('cCancel').addEventListener('click',()=>$('cfg').close());
+$('cForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  try{await rpc('rifa_config_guardar',{p_pin:pin,p_titulo:$('cTitle').value,p_premio:$('cPrize').value,p_fecha:$('cDate').value});$('cfg').close();load()}
+  catch(err){$('cMsg').textContent=err.message}
+});
+
+function shareText(){
+  const free=NUMS.filter(n=>!(rows[n]||{}).vendido);
+  return '🎟️ '+(cfg.titulo||'Rifa')+(cfg.premio?'\nPremio: '+cfg.premio:'')+'\nValor: '+money(+cfg.precio||3)+' por número'+(cfg.fecha?'\nSorteo: '+cfg.fecha:'')+'\nDisponibles: '+(free.join(', ')||'ninguno')+'\n'+location.href;
+}
+$('waBtn').addEventListener('click',()=>{window.open('https://wa.me/?text='+encodeURIComponent(shareText()),'_blank')});
+$('copyBtn').addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(shareText());$('copyBtn').textContent='¡Copiado!'}catch(e){$('copyBtn').textContent='No se pudo copiar'}
+  setTimeout(()=>$('copyBtn').textContent='Copiar',1800);
+});
+
+paint();setMode();load();
+setInterval(()=>{if(!document.hidden)load()},5000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
+}
+</script>
+</body>
+</html>
